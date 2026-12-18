@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ดูดวง"
-description: "horoscope"
+description: "ดูดวงรายวัน ดวง 12 ราศี และทายนิสัยตามกรุ๊ปเลือด อัปเดตสม่ำเสมอ อ่านฟรีที่ FinTechXHub"
 keywords: ""
 navHoroscope: "active"
 ---

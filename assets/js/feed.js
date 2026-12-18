@@ -1,28 +1,36 @@
-const feedUrl = 'https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml'; // ใส่ URL feed ของคุณ
+const feedUrl = 'https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml';
 const container = document.getElementById('feed-container');
+
+function isHttpUrl(u) {
+    try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch (e) { return false; }
+}
 
 async function fetchFeed() {
     try {
         const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(feedUrl)}`);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
-        const parser = new DOMParser();
-        const xml = parser.parseFromString(data.contents, "application/xml");
+        const xml = new DOMParser().parseFromString(data.contents, 'application/xml');
 
-        const items = xml.querySelectorAll("item");
-        let html = "<ul>";
-
-        items.forEach((item, index) => {
-            // if (index >= 5) return; // จำกัดแค่ 5 ข่าว
-            const title = item.querySelector("title").textContent;
-            const link = item.querySelector("link").textContent;
-            html += `<li><a href="${link}" target="_blank">${title}</a></li>`;
+        // สร้าง DOM ด้วย textContent (ไม่ใช้ innerHTML) กัน XSS จากข้อมูล RSS
+        const ul = document.createElement('ul');
+        xml.querySelectorAll('item').forEach((item) => {
+            const title = item.querySelector('title')?.textContent?.trim();
+            const link = item.querySelector('link')?.textContent?.trim();
+            if (!title || !link || !isHttpUrl(link)) return;
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = title;
+            li.appendChild(a);
+            ul.appendChild(li);
         });
-
-        html += "</ul>";
-        container.innerHTML = html;
+        container.replaceChildren(ul);
     } catch (error) {
-        container.innerHTML = "เกิดข้อผิดพลาดในการโหลดข่าว";
-        console.error("Feed error:", error);
+        container.textContent = 'เกิดข้อผิดพลาดในการโหลดข่าว';
+        console.error('Feed error:', error);
     }
 }
 

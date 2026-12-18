@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ประกาศรับสมัครงานราชการ"
-description: "ข่าวสาร บทความ การวิเคราะห์ และความรู้ต่างๆ"
+description: "ค้นหาประกาศรับสมัครงานราชการและรัฐวิสาหกิจล่าสุดทั่วประเทศ ค้นหาตามตำแหน่งหรือหน่วยงาน อัปเดตจากระบบ Job API ของ ก.พ."
 keywords: "fintechxhub.com"
 navIndex: "active"
 ---
@@ -17,7 +17,7 @@ navIndex: "active"
         <h3 class="display-4 fw-bold mb-3" style="color: #202124;">ค้นหางานราชการ</h3>
         <div class="p-4 p-md-5 bg-light rounded-5 shadow-sm border">
           <div class="input-group input-group-lg mb-3">
-            <input type="text" id="jobSearchInput" class="form-control border-0 shadow-none ps-4" placeholder="พิมพ์ชื่อตำแหน่งงาน" style="border-radius: 50px 0 0 50px;">
+            <label for="jobSearchInput" class="visually-hidden">คำค้นหางานราชการ</label><input type="text" id="jobSearchInput" class="form-control border-0 shadow-none ps-4" placeholder="พิมพ์ชื่อตำแหน่งงาน" style="border-radius: 50px 0 0 50px;">
             <button class="btn btn-primary px-4 fw-medium" type="submit" id="myButton" style="border-radius: 0 50px 50px 0;">
               ค้นหา
             </button>
@@ -79,6 +79,8 @@ navIndex: "active"
         display: block !important;
     } */
 </style>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" integrity="sha384-JEyTNhjM6R1ElGoJns4U2Ln4ofPcqzSsynQkmEc/KGy6336qAZl70tDLufbkla+3" crossorigin="anonymous"></script>
+<script src="/assets/js/safe.js?v=1"></script>
 <script src="/assets/js/getcode.js?v=2"></script>
 <script>
 async function queryJobs(keyword) {
@@ -108,7 +110,7 @@ document.getElementById('searchForm').addEventListener('submit', async (e) => {
     const jobList = document.getElementById('jobList');
     const jobCount = document.getElementById('jobCount');
     // แสดงสถานะกำลังโหลด
-    jobList.innerHTML = '<div class="col-12 text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>';
+    jobList.innerHTML = '<div class="col-12 text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">กำลังโหลด</span></div></div>';
     try {
         const jobs = await queryJobs(keyword);
         jobCount.innerText = `พบ ${jobs.length} รายการ`;
@@ -124,21 +126,21 @@ document.getElementById('searchForm').addEventListener('submit', async (e) => {
                     <div class="card-body">
                         <div class="row align-items-center">
                             <div class="col-md-2 text-center mb-3 mb-md-0">
-                                <img src="${job.seal}" alt="หน่วยงาน" style="height: 60px; object-fit: contain;">
+                                <img src="${safeUrl(job.seal)}" alt="หน่วยงาน" style="height: 60px; object-fit: contain;">
                             </div>
                             <div class="col-md-7">
-                                <h5 class="fw-bold mb-1 text-dark">${job.position}</h5>
-                                <p class="mb-1 text-primary small fw-medium">${job.department} | ${job.ministry}</p>
+                                <h5 class="fw-bold mb-1 text-dark">${esc(job.position)}</h5>
+                                <p class="mb-1 text-primary small fw-medium">${esc(job.department)} | ${esc(job.ministry)}</p>
                                 <div class="d-flex gap-2 text-muted small">
-                                    <span><i class="bi bi-wallet2"></i> ${job.salaryMin.toLocaleString()} - ${job.salaryMax.toLocaleString()} บาท</span>
-                                    <span><i class="bi bi-people"></i> ${job.positionAmount} อัตรา</span>
+                                    <span><i class="bi bi-wallet2"></i> ${num(job.salaryMin).toLocaleString()} - ${num(job.salaryMax).toLocaleString()} บาท</span>
+                                    <span><i class="bi bi-people"></i> ${esc(job.positionAmount)} อัตรา</span>
                                 </div>
                             </div>
                             <div class="col-md-3 text-md-end">
-                                <p class="text-danger small mb-2 fw-bold">ปิดรับสมัคร: ${job.applicationEndPrint}</p>
-                                <a href="/jobs-detail#${job.id}" data-href="https://job.ocsc.go.th/portal/jobs/${job.id}" target="_blank" class="btn btn-primary rounded-pill btn-sm px-4 m-1">อ่านรายละเอียด</a>
-                                <a href="${job.url}" target="_blank" class="btn btn-primary rounded-pill btn-sm px-4 m-1">สมัครออนไลน์</a>
-                                <a href="${job.fileName}" target="_blank" class="btn btn-outline-secondary rounded-pill btn-sm px-4 m-1">อ่านประกาศ</a>
+                                <p class="text-danger small mb-2 fw-bold">ปิดรับสมัคร: ${esc(job.applicationEndPrint)}</p>
+                                <a href="/jobs-detail#${encodeURIComponent(job.id)}" data-href="https://job.ocsc.go.th/portal/jobs/${encodeURIComponent(job.id)}" target="_blank" class="btn btn-primary rounded-pill btn-sm px-4 m-1">อ่านรายละเอียด</a>
+                                <a href="${safeUrl(job.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill btn-sm px-4 m-1">สมัครออนไลน์</a>
+                                <a href="${safeUrl(job.fileName)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary rounded-pill btn-sm px-4 m-1">อ่านประกาศ</a>
                             </div>
                         </div>
                     </div>
@@ -163,7 +165,7 @@ document.getElementById('searchForm').addEventListener('submit', async (e) => {
             console.error("AdSense error:", e);
         }
     } catch (error) {
-        jobList.innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+        jobList.innerHTML = `<div class="alert alert-danger" role="alert">${esc(error.message)}</div>`;
     }
 });
 setTimeout(()=>{ document.getElementById('myButton').click(); },500);

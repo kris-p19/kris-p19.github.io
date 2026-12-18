@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "การลงทุนในหุ้นไทย SET อย่างละเอียด"
-description: "การลงทุนในหุ้นไทย SET อย่างละเอียด"
+description: "สรุปการลงทุนในหุ้นไทย ตลาดหลักทรัพย์ SET ตั้งแต่พื้นฐาน วิธีเริ่มต้น ข้อควรระวัง และความเสี่ยงที่ควรรู้"
 keywords: ""
 urlx: "https://fintechxhub.com/investing/thai-set"
 image: "https://www.set.or.th/images/logo.png"

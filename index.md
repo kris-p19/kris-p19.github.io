@@ -25,20 +25,20 @@ navIndex: "active"
 
 <div class="st-wrap">
   <div class="st-hero">
-    <h1 class="fw-bold">ทดสอบความเร็วเน็ต (Speed Test)</h1>
+    <h1 class="fw-bold" id="st-title">ทดสอบความเร็วเน็ต (Speed Test)</h1>
     <p class="lead text-secondary">วัดความเร็วดาวน์โหลด อัปโหลด Ping และ Jitter ฟรี ภายในไม่กี่วินาที</p>
   </div>
 
-  <div class="st-main" id="speedtest" aria-live="polite">
+  <section class="st-main" id="speedtest" aria-labelledby="st-title">
     <div class="st-gauge">
-      <span class="st-value" id="st-value">0.0</span><span class="st-unit">Mbps</span>
-      <div class="st-phase" id="st-phase">กด “เริ่มทดสอบ” เพื่อเริ่มวัดความเร็ว</div>
-      <div class="progress mt-2" style="height:6px;" aria-hidden="true">
-        <div class="progress-bar bg-success" id="st-bar" style="width:0%"></div>
+      <span class="st-value" id="st-value" aria-hidden="true">0.0</span><span class="st-unit" aria-hidden="true">Mbps</span>
+      <div class="st-phase" id="st-phase" role="status" aria-live="polite">กด “เริ่มทดสอบ” เพื่อเริ่มวัดความเร็ว</div>
+      <div class="progress mt-2" style="height:6px;">
+        <div class="progress-bar bg-success" id="st-bar" role="progressbar" aria-label="ความคืบหน้าการทดสอบ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width:0%"></div>
       </div>
     </div>
 
-    <div class="row g-3 mb-3">
+    <div class="row g-3 mb-3" role="group" aria-label="ผลการทดสอบ">
       <div class="col-6 col-md-3"><div class="st-card" id="st-c-ping"><div class="st-label">Ping</div><div class="st-num" id="st-ping">–</div><div class="st-label">ms</div></div></div>
       <div class="col-6 col-md-3"><div class="st-card" id="st-c-jitter"><div class="st-label">Jitter</div><div class="st-num" id="st-jitter">–</div><div class="st-label">ms</div></div></div>
       <div class="col-6 col-md-3"><div class="st-card" id="st-c-down"><div class="st-label">ดาวน์โหลด</div><div class="st-num" id="st-down">–</div><div class="st-label">Mbps</div></div></div>
@@ -49,7 +49,7 @@ navIndex: "active"
       <button type="button" class="btn btn-success btn-lg rounded-pill px-5" id="st-start">เริ่มทดสอบ</button>
     </div>
     <p class="st-info mb-0" id="st-meta">การทดสอบใช้ข้อมูลอินเทอร์เน็ตประมาณ 50–150 MB หากใช้แพ็กเกจมือถือที่จำกัดปริมาณ ควรระวัง</p>
-  </div>
+  </section>
 
   <div class="st-content">
     <h2>ทดสอบความเร็วเน็ตทำงานอย่างไร</h2>
@@ -116,7 +116,7 @@ navIndex: "active"
 
   function setPhase(t) { $('st-phase').textContent = t; }
   function setGauge(v) { $('st-value').textContent = v.toFixed(v >= 100 ? 0 : 1); }
-  function setBar(p) { $('st-bar').style.width = Math.min(100, p) + '%'; }
+  function setBar(p) { var v = Math.min(100, Math.round(p)); $('st-bar').style.width = v + '%'; $('st-bar').setAttribute('aria-valuenow', v); }
   function activate(id) {
     ['ping', 'jitter', 'down', 'up'].forEach(function (k) { $('st-c-' + k).classList.remove('active'); });
     if (id) $('st-c-' + id).classList.add('active');
@@ -227,7 +227,7 @@ navIndex: "active"
       var u = await measureUpload(8000, function (s, f) { setGauge(s); setBar(60 + f * 40); });
       $('st-up').textContent = u.toFixed(u >= 100 ? 0 : 1); setGauge(d); setBar(100);
 
-      setPhase('ทดสอบเสร็จแล้ว (ตัวเลขใหญ่คือความเร็วดาวน์โหลด)');
+      setPhase('ทดสอบเสร็จแล้ว: ดาวน์โหลด ' + d.toFixed(1) + ' Mbps, อัปโหลด ' + u.toFixed(1) + ' Mbps, Ping ' + p.ping.toFixed(0) + ' ms, Jitter ' + p.jitter.toFixed(1) + ' ms (ตัวเลขใหญ่คือความเร็วดาวน์โหลด)');
       btn.textContent = 'ทดสอบอีกครั้ง';
     } catch (e) {
       console.error(e);

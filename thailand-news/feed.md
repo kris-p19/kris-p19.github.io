@@ -8,7 +8,7 @@ urlx: "https://fintechxhub.com/thailand-news/feed"
 
 <div class="row">
     <div class="col-md-8 offset-md-2">
-        # 📰 ข่าวล่าสุด
+        <h2>📰 ข่าวล่าสุด</h2>
         <div id="feed-container">
             กำลังโหลดข่าว...
         </div>

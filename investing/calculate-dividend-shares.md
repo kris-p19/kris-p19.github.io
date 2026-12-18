@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "คำนวณหุ้นปันผล"
-description: "คำนวณหุ้นปันผล Stock Market"
+description: "เครื่องมือคำนวณเงินปันผลหุ้นออนไลน์ฟรี กรอกจำนวนหุ้นและเงินปันผลต่อหุ้น เพื่อดูผลตอบแทนที่คาดว่าจะได้รับ"
 keywords: "คำนวณหุ้นปันผล,Stock Market"
 urlx: "https://fintechxhub.com/investing/calculate-dividend-shares"
 image: "https://s6.imgcdn.dev/YwB7uN.jpg"

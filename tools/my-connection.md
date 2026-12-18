@@ -2,7 +2,7 @@
 layout: default
 title: "ข้อมูลการเชื่อมต่ออินเทอร์เน็ตของฉัน"
 description: "หน้าเว็บสำหรับตรวจสอบข้อมูลการเชื่อมต่ออินเทอร์เน็ตของผู้ใช้แบบเรียลไทม์ รวมถึงประเภทการเชื่อมต่อ ความเร็วโดยประมาณ Public IP รายละเอียด ISP และตำแหน่งพิกัดคร่าว ๆ จากข้อมูล IP พร้อมแผนที่แบบอินเทอร์แอคทีฟโดยใช้ Leaflet และ OpenStreetMap"
-keyworkd: "ตรวจสอบอินเทอร์เน็ต, connection info, network information API, public IP, IP location, พิกัด IP, แผนที่ IP, แผนที่ออนไลน์, Leaflet, OpenStreetMap, ความเร็วอินเทอร์เน็ต, ประเภทการเชื่อมต่อ, ISP, ตรวจสอบ IP, ipapi, ipify"
+keywords: "ตรวจสอบอินเทอร์เน็ต, connection info, network information API, public IP, IP location, พิกัด IP, แผนที่ IP, แผนที่ออนไลน์, Leaflet, OpenStreetMap, ความเร็วอินเทอร์เน็ต, ประเภทการเชื่อมต่อ, ISP, ตรวจสอบ IP, ipapi, ipify"
 ---
 
 <div>

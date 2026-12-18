@@ -3,6 +3,7 @@ layout: default
 title: "เกี่ยวกับเรา"
 description: "ศูนย์กลางข้อมูลและความรู้ด้านฟินเทคที่ทันสมัย"
 keywords: ""
+noindex: true
 navAbout: "active"
 ---
 <div class="container py-5">

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ShortURL"
-description: "ข่าวสาร บทความ การวิเคราะห์ และความรู้ต่างๆ"
+description: "บริการย่อลิงก์ออนไลน์ฟรี เปลี่ยน URL ยาวให้สั้นลง จำง่าย แชร์สะดวก ใช้งานได้ทันที"
 keywords: "fintechxhub.com"
 navIndex: "active"
 ---

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "เพจ"
-description: "เพจ"
+description: "เนื้อหาจาก FinTechXHub"
 keywords: "เพจ"
 noindex: true
 ---

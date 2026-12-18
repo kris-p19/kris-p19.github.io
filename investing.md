@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "การลงทุน"
-description: "investing"
+description: "รวมบทความและเครื่องมือด้านการลงทุน หุ้นไทย SET Forex การคำนวณปันผล สำหรับมือใหม่และนักลงทุนทั่วไป"
 keywords: ""
 navInvesting: "active"
 ---

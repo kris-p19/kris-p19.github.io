@@ -1,0 +1,154 @@
+/* ==========================================================================
+   FinTechXHub – UX / UI / Accessibility / Responsive overrides
+   โหลดหลัง main.css เพื่อปรับทั้งเว็บจากที่เดียว
+   ========================================================================== */
+
+/* ---------- Typography (modern, Thai-first) ---------- */
+:root {
+  --default-font: "Inter", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --heading-font: "Inter", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --nav-font: "Inter", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* สีที่ผ่านเกณฑ์ contrast WCAG AA (>= 4.5:1 บนพื้นขาว) */
+  --accent-color: #c2410c;
+  --nav-hover-color: #c2410c;
+  --nav-dropdown-hover-color: #c2410c;
+  --focus-ring: #1d4ed8;
+  --muted-text: #4b5563;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--default-font);
+  font-size: 1rem;
+  line-height: 1.75;
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 { line-height: 1.35; letter-spacing: -0.005em; font-weight: 700; }
+h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); }
+h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); }
+h3 { font-size: clamp(1.2rem, 1rem + .8vw, 1.5rem); }
+
+/* ข้อความรองให้อ่านง่ายขึ้น */
+.text-muted, .text-secondary, .text-body-secondary { color: var(--muted-text) !important; }
+
+/* ---------- Links ---------- */
+a { text-underline-offset: .2em; }
+.starter-section p a, .st-content a { text-decoration: underline; }
+
+/* ---------- Accessibility ---------- */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 10000;
+  background: #111827;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top .15s ease;
+}
+.skip-link:focus { top: 0; color: #fff; outline: 3px solid #fbbf24; outline-offset: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.navmenu a:focus-visible, .footer a:focus-visible { outline-color: #fbbf24; }
+main:focus { outline: none; }
+
+/* คีย์บอร์ด: เปิด dropdown ด้วย focus / ปุ่ม Enter */
+@media (min-width: 1200px) {
+  .navmenu .dropdown:focus-within > ul,
+  .navmenu .dropdown.open > ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  :root { scroll-behavior: auto; }
+}
+
+/* ---------- Responsive / touch targets ---------- */
+img, video, svg, canvas, iframe { max-width: 100%; }
+img { height: auto; }
+pre, code { overflow-x: auto; max-width: 100%; }
+table { max-width: 100%; }
+.starter-section .container { max-width: 1320px !important; }
+
+.btn, .nav-link, .navmenu a, .footer-links a, .breadcrumb a {
+  min-height: 44px;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 500; }
+.footer-links ul li { padding: 4px 0; }
+.footer-links a { display: inline-flex; align-items: center; }
+
+input, select, textarea, .form-control, .form-select { font-size: 16px; } /* กัน iOS ซูมอัตโนมัติ */
+.form-control, .form-select { min-height: 44px; }
+
+/* ปุ่มเปิดเมนูมือถือ (เปลี่ยนจาก <i> เป็น <button>) */
+button.mobile-nav-toggle {
+  border: 0;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.header .top-row { flex-wrap: wrap; gap: 8px; }
+@media (max-width: 575.98px) {
+  .header .top-row { justify-content: center !important; }
+  .header .top-row > .d-flex { width: 100%; justify-content: center; }
+  .header .search-form { margin-left: 0 !important; flex: 1 1 auto; }
+  .header .top-row .logo .sitename { font-size: 26px; }
+}
+@media (max-width: 1199.98px) {
+  .navmenu a { padding-top: 12px; padding-bottom: 12px; }
+}
+
+.breadcrumb { flex-wrap: wrap; font-size: .9rem; }
+
+/* ---------- Ads: จองพื้นที่กัน layout shift ---------- */
+.ad-slot { margin: 8px auto; text-align: center; overflow: hidden; }
+.ad-top { width: 90%; max-width: 90%; min-height: 90px; }
+.ad-bottom { min-height: 100px; }
+.ad-slot::before, .ad-inarticle::before {
+  content: "โฆษณา";
+  display: block;
+  font-size: .7rem;
+  color: var(--muted-text);
+  letter-spacing: .05em;
+  margin-bottom: 2px;
+}
+.ad-slot:has(ins[data-ad-status="unfilled"]), .ad-inarticle:has(ins[data-ad-status="unfilled"]) { display: none; }
+
+/* ---------- UI polish ---------- */
+.card { border-radius: 14px; }
+.btn { border-radius: 999px; }
+.btn-primary { --bs-btn-bg: #1d4ed8; --bs-btn-border-color: #1d4ed8; --bs-btn-hover-bg: #1e40af; --bs-btn-hover-border-color: #1e40af; }
+.btn-success { --bs-btn-bg: #15803d; --bs-btn-border-color: #15803d; --bs-btn-hover-bg: #166534; --bs-btn-hover-border-color: #166534; }
+.header .search-form .form-control { border-radius: 999px; }
+.scroll-top { min-width: 44px; min-height: 44px; }
+
+/* Print */
+@media print {
+  .ad-slot, .ad-inarticle, .header, .footer, .scroll-top, .skip-link, ins.adsbygoogle { display: none !important; }
+}

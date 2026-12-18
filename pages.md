@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "เพจ"
-description: "เพจ"
+description: "เนื้อหาบทความจาก FinTechXHub"
 keywords: "เพจ"
 ---
 <div class="col-md-12" id="contentmd"></div>

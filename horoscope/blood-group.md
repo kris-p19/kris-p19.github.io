@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ทายนิสัยตามกรุ๊ปเลือด"
-description: "horoscope"
+description: "ทายนิสัยตามกรุ๊ปเลือด A B AB และ O จุดเด่น จุดอ่อน และคู่ที่เข้ากัน อ่านง่าย ฟรี"
 keywords: ""
 urlx: "https://fintechxhub.com/horoscope/blood-group"
 image: "https://cdn.pixabay.com/photo/2017/01/10/07/09/blood-1968457_1280.png"

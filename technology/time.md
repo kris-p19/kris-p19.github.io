@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "O'clock Digital Clock"
-description: "O'clock Digital Clock"
+description: "นาฬิกาดิจิทัลออนไลน์ แสดงเวลาปัจจุบันแบบเรียลไทม์ อ่านง่ายบนทุกหน้าจอ"
 keywords: "O'clock Digital Clock"
 urlx: "https://fintechxhub.com/technology/time"
 image: "https://cdn.pixabay.com/photo/2015/12/03/22/16/clock-1075801_1280.jpg"

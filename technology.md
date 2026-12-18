@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "เทคโนโลยี"
-description: "technology"
+description: "บทความและเครื่องมือด้านเทคโนโลยี AI คอมพิวเตอร์ DNS รหัสผ่าน QR Code และเคล็ดลับไอทีที่ใช้ได้จริง"
 keywords: ""
 navTechnology: "active"
 ---
