@@ -3,7 +3,7 @@ layout: default
 title: "นโยบายความเป็นส่วนตัว"
 description: "นโยบายความเป็นส่วนตัวของ FinTechXHub อธิบายการเก็บและใช้ข้อมูล คุกกี้ Google Analytics และโฆษณา Google AdSense"
 ---
-<div class="container py-4" style="max-width:900px">
+<div class="container prose py-3">
 <h1>นโยบายความเป็นส่วนตัว</h1>
 <p>อัปเดตล่าสุด: 18 ธันวาคม 2569</p>
 <p>เว็บไซต์ <strong>FinTechXHub</strong> (fintechxhub.com) ให้ความสำคัญกับความเป็นส่วนตัวของผู้เข้าชม นโยบายนี้อธิบายข้อมูลที่เว็บไซต์เก็บและวิธีที่ใช้ข้อมูลดังกล่าว</p>

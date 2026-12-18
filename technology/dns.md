@@ -7,7 +7,7 @@ urlx: "https://fintechxhub.com/technology/dns"
 image: "https://s6.imgcdn.dev/YwBzin.jpg"
 navTechnology: "active"
 ---
-<div class="tags-widget widget-item">
+<div class="tags-widget widget-item prose">
     <article>
         <h1 class="mb-4">สอนตั้งค่า Public DNS: Google, Cloudflare และผู้ให้บริการอื่น ๆ</h1>
         <p>ในการใช้งานอินเทอร์เน็ตทุกวันนี้ "ความเร็ว" และ "ความปลอดภัย" เป็นเรื่องสำคัญมาก ๆ ซึ่งหนึ่งในวิธีง่าย ๆ ที่ช่วยเพิ่มทั้งความเร็วและความปลอดภัยได้ก็คือ <strong>การเปลี่ยน DNS Server</strong> นั่นเอง วันนี้เราจะมาสอนวิธีตั้งค่า Public DNS แบบละเอียด พร้อมแนะนำตัวเลือกยอดนิยมอย่าง <strong>Google DNS</strong>, <strong>Cloudflare DNS</strong> และผู้ให้บริการอื่น ๆ ที่น่าสนใจ</p>

@@ -90,7 +90,6 @@ img, video, svg, canvas, iframe { max-width: 100%; }
 img { height: auto; }
 pre, code { overflow-x: auto; max-width: 100%; }
 table { max-width: 100%; }
-.starter-section .container { max-width: 1320px !important; }
 
 .btn, .nav-link, .navmenu a, .footer-links a, .breadcrumb a {
   min-height: 44px;

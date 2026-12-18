@@ -4,7 +4,7 @@ title: "Ping, Jitter และ Packet Loss คืออะไร ค่าเท
 description: "อธิบาย Ping, Jitter และ Packet Loss ความหมาย ค่าที่ควรเป็นสำหรับเล่นเกม ประชุมออนไลน์ และดูวิดีโอ พร้อมวิธีเช็กด้วยคำสั่ง ping และ tracert"
 keywords: "ping คืออะไร, jitter, packet loss, latency, เน็ตหน่วง, ping เท่าไรดี, tracert, เช็ก ping"
 ---
-<article class="container py-3" style="max-width:860px">
+<article class="container prose py-3">
 <h1>Ping, Jitter และ Packet Loss คืออะไร</h1>
 <p>ความเร็วดาวน์โหลดไม่ใช่ตัวชี้วัดเดียวของคุณภาพอินเทอร์เน็ต เกมออนไลน์ การโทรวิดีโอ และการควบคุมระยะไกลไวต่อความหน่วงและความเสถียรมากกว่าความเร็วสูงสุด ค่าสำคัญที่ควรรู้มี 3 ตัว</p>
 <h2>Ping (Latency)</h2>

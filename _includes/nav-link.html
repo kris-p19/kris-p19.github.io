@@ -1,0 +1,1 @@
+{%- assign is_here = false -%}{%- if page_path == include.href %}{% assign is_here = true %}{% endif -%}<a class="{{ include.class }}{% if is_here %} active{% endif %}" href="{{ include.href }}"{% if is_here %} aria-current="page"{% endif %}>{{ include.label }}</a>

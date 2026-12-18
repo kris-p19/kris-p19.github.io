@@ -4,7 +4,7 @@ title: "เกี่ยวกับเรา"
 description: "FinTechXHub เว็บเครื่องมือและความรู้เรื่อง Network ภาษาไทย ทดสอบความเร็วเน็ต ตรวจ IP และ DNS คำนวณ Subnet พร้อมบทความอธิบายที่เข้าใจง่าย"
 keywords: "เกี่ยวกับเรา, network, เครื่องมือ network, ทดสอบความเร็วเน็ต"
 ---
-<div class="container py-4" style="max-width:860px">
+<div class="container prose py-3">
     <header class="mb-4">
         <h1>เกี่ยวกับ FinTechXHub</h1>
         <p class="lead">เครื่องมือและความรู้เรื่อง Network สำหรับคนไทย ใช้ง่าย ฟรี และไม่ต้องติดตั้งโปรแกรม</p>

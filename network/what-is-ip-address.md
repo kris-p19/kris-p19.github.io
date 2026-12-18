@@ -4,7 +4,7 @@ title: "IP Address คืออะไร? ความต่างของ Publ
 description: "อธิบาย IP Address แบบเข้าใจง่าย Public IP และ Private IP ต่างกันอย่างไร IPv4 กับ IPv6 คืออะไร CGNAT คืออะไร และวิธีดู IP ของเครื่องคุณ"
 keywords: "ip address คืออะไร, public ip, private ip, ipv4, ipv6, cgnat, ดู ip, เช็ก ip"
 ---
-<article class="container py-3" style="max-width:860px">
+<article class="container prose py-3">
 <h1>IP Address คืออะไร?</h1>
 <p>IP Address คือหมายเลขที่ใช้ระบุอุปกรณ์บนเครือข่าย เปรียบได้กับที่อยู่บ้านที่ทำให้ข้อมูลรู้ว่าต้องส่งไปที่ใดและตอบกลับมาที่ใด ทุกอุปกรณ์ที่เชื่อมต่ออินเทอร์เน็ตไม่ว่าจะเป็นมือถือ คอมพิวเตอร์ หรือเราเตอร์ ต้องมี IP Address เพื่อสื่อสารกัน</p>
 <h2>IPv4 และ IPv6</h2>
