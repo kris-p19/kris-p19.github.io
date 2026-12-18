@@ -9,8 +9,7 @@
     {%- assign page_desc = page.description | default: site.description | strip_html | normalize_whitespace -%}
     {%- assign page_image = page.image | default: '/assets/img/logo.png' -%}
     {%- unless page_image contains '://' %}{% assign page_image = page_image | prepend: site.url %}{% endunless -%}
-    {%- if page.url == '/' %}{% assign full_title = site.title | append: ' - ' | append: site.tagline %}
-    {%- elsif page.title contains site.title %}{% assign full_title = page.title %}
+    {%- if page.title contains site.title %}{% assign full_title = page.title %}
     {%- else %}{% assign full_title = page.title | append: ' - ' | append: site.title %}{% endif -%}
 
     {% if page.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
@@ -43,7 +42,8 @@
     {%- if page.url == '/' %}
     {"@context":"https://schema.org","@graph":[
       {"@type":"WebSite","@id":"{{ site.url }}/#website","url":"{{ site.url }}/","name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"inLanguage":"th"},
-      {"@type":"Organization","@id":"{{ site.url }}/#organization","name":{{ site.title | jsonify }},"url":"{{ site.url }}/","logo":"{{ site.url }}/assets/img/logo.png","sameAs":[{{ site.facebook | jsonify }}]}
+      {"@type":"Organization","@id":"{{ site.url }}/#organization","name":{{ site.title | jsonify }},"url":"{{ site.url }}/","logo":"{{ site.url }}/assets/img/logo.png","sameAs":[{{ site.facebook | jsonify }}]}{% if page.webapp %},
+      {"@type":"WebApplication","name":{{ page.webapp | jsonify }},"url":"{{ site.url }}/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"th","offers":{"@type":"Offer","price":"0","priceCurrency":"THB"}}{% endif %}
     ]}
     {%- else %}
     {"@context":"https://schema.org","@graph":[
@@ -180,6 +180,7 @@
                 <nav id="navmenu" class="navmenu">
                     <ul>
                         <li><a href="/">Home</a></li>
+                        <li><a href="/tools">Tools</a></li>
                         <li><a href="/about">About</a></li>
                         <!-- <li><a href="category.html">Category</a></li>
                         <li><a href="blog-details.html">Blog Details</a></li>
@@ -355,6 +356,7 @@
                     <ul>
                         <li><a href="/">Home</a></li>
                         <li><a href="/about">About us</a></li>
+                        <li><a href="/tools">Tools</a></li>
                         <li><a href="/contact">Contact</a></li>
                         <li><a href="/thailand-news/feed">Feed</a></li>
                     </ul>
