@@ -7,6 +7,9 @@ lang: th
 theme: jekyll-theme-slate
 facebook: "https://www.facebook.com/profile.php?id=61575500563169"
 
+plugins:
+  - jekyll-redirect-from
+
 exclude:
   - README.md
   - index.md.bak.md
