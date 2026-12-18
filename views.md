@@ -3,6 +3,7 @@ layout: default
 title: "เพจ"
 description: "เพจ"
 keywords: "เพจ"
+noindex: true
 ---
 <div class="col-md-12" id="content-list"></div>
 <script>
