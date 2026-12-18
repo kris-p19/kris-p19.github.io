@@ -1,4 +1,4 @@
 ---
-redirect_to: "/technology"
+redirect_to: "/network"
 sitemap: false
 ---

@@ -1,4 +1,4 @@
 ---
-redirect_to: "/investing"
+redirect_to: "/network"
 sitemap: false
 ---

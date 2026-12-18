@@ -99,12 +99,14 @@ navIndex: "active"
     <h3 class="h5 mt-3">Ping เท่าไรถึงถือว่าดี</h3>
     <p>ต่ำกว่า 30 ms ถือว่าดีมาก 30–60 ms ใช้เล่นเกมได้ปกติ 100 ms ขึ้นไปจะเริ่มรู้สึกหน่วง</p>
 
-    <h2>เครื่องมือออนไลน์อื่นๆ</h2>
+    <h2>เครื่องมือและบทความ Network อื่นๆ</h2>
     <div class="row g-3 mb-4">
-      <div class="col-md-4"><a class="btn btn-outline-success w-100" href="/tools/my-connection">ข้อมูลการเชื่อมต่อของฉัน</a></div>
-      <div class="col-md-4"><a class="btn btn-outline-success w-100" href="/tools/ระบบสร้างรหัสผ่าน">สร้างรหัสผ่าน</a></div>
-      <div class="col-md-4"><a class="btn btn-outline-success w-100" href="/tools">ดูเครื่องมือทั้งหมด</a></div>
+      <div class="col-md-6 col-lg-3"><a class="btn btn-outline-success w-100" href="/tools/my-connection">ข้อมูลการเชื่อมต่อของฉัน</a></div>
+      <div class="col-md-6 col-lg-3"><a class="btn btn-outline-success w-100" href="/network/dns-lookup">DNS Lookup</a></div>
+      <div class="col-md-6 col-lg-3"><a class="btn btn-outline-success w-100" href="/network/subnet-calculator">Subnet Calculator</a></div>
+      <div class="col-md-6 col-lg-3"><a class="btn btn-outline-success w-100" href="/network/download-time-calculator">คำนวณเวลาดาวน์โหลด</a></div>
     </div>
+    <p>เรียนรู้เพิ่มเติม: <a href="/network/fix-slow-internet">แก้ปัญหาเน็ตช้า</a> · <a href="/network/ping-jitter-packet-loss">Ping, Jitter และ Packet Loss</a> · <a href="/network/what-is-ip-address">IP Address คืออะไร</a> · <a href="/network">ดูทั้งหมด</a></p>
   </div>
 </div>
 

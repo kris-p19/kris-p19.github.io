@@ -1,6 +1,6 @@
 title: "FinTechXHub"
-tagline: "การเงิน เทคโนโลยี และเครื่องมือออนไลน์"
-description: "ผสมผสานระหว่างการเงิน (Finance) และเทคโนโลยี (Technology) พร้อมเครื่องมือออนไลน์ ข่าวสาร และบทความที่เป็นประโยชน์"
+tagline: "เครื่องมือและความรู้เรื่อง Network สำหรับคนไทย"
+description: "ทดสอบความเร็วเน็ต ตรวจ IP และ DNS คำนวณ Subnet พร้อมบทความอธิบายเรื่อง Network เข้าใจง่าย แก้ปัญหาเน็ตช้า Wi-Fi และความปลอดภัยเครือข่าย"
 baseurl: ""
 url: "https://fintechxhub.com"
 lang: th
@@ -12,7 +12,6 @@ plugins:
 
 exclude:
   - README.md
-  - index.md.bak.md
   - "*.bak.md"
 
 # AdSense in-article ad unit slot ID (สร้างใน AdSense > Ads > By ad unit > In-article)

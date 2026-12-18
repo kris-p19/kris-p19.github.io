@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "สอนตั้งค่า Public DNS: Google, Cloudflare และผู้ให้บริการอื่น ๆ"
-description: "สอนตั้งค่า Public DNS: Google, Cloudflare และผู้ให้บริการอื่น ๆ"
-keywords: "สอนตั้งค่า Public DNS: Google, Cloudflare และผู้ให้บริการอื่น ๆ"
+description: "สอนตั้งค่า Public DNS ของ Google, Cloudflare และ Quad9 บน Windows, Android และ iPhone พร้อมอธิบายว่า DNS คืออะไรและทำไมควรเปลี่ยน"
+keywords: "public dns, ตั้งค่า dns, google dns, cloudflare 1.1.1.1, 8.8.8.8, เปลี่ยน dns, dns คืออะไร"
 urlx: "https://fintechxhub.com/technology/dns"
 image: "https://s6.imgcdn.dev/YwBzin.jpg"
 navTechnology: "active"
